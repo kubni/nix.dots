@@ -53,6 +53,11 @@ in
       focus_color = "0x88C0D0ff"; # nord8
       border_color = "0x4C566Aff"; # nord3
       urgent_color = "0xBF616Aff"; # nord11
+
+      xkb_rules_layout = "us,rs";
+      xkb_rules_variant = ",latin";
+      xkb_rules_options = "grp:alt_shift_toggle";
+
       mousebind = [
         "SUPER,btn_left,moveresize,curmove"
         "SUPER,btn_right,moveresize,curresize"

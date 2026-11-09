@@ -6,10 +6,15 @@
     ./mpv
   ];
 
+  home.packages = [
+    pkgs.opencode-desktop
+  ];
+
   programs = {
     obs-studio.enable = true;
     opencode = {
       enable = true;
+      package = null;
       settings = {
         provider = {
           "llama-local" = {

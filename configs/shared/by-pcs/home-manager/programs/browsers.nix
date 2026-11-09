@@ -105,6 +105,7 @@ in
           bitwarden
           darkreader
           ublock-origin
+          vimium
         ] ++ (with customAddons; [ minimalist-nord ]);
       };
     };

@@ -32,9 +32,8 @@ in
         debug.disable_logs = true;
 
         input = {
-          kb_layout = "us,rs,";
+          kb_layout = "us,rs";
           kb_variant = ",latin";
-          kb_model = ",qwerty";
           kb_options = "grp:alt_shift_toggle";
 
           follow_mouse = 1;

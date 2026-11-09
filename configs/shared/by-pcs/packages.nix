@@ -7,7 +7,7 @@
 }:
 
 let
-  winePkg = pkgs.wineWow64Packages.stagingFull;
+  winePkg = pkgs.wineWow64Packages.full;
 
   wineSymlink =
     pkgs.runCommand "wine-symlink"
@@ -81,6 +81,9 @@ in
       signal-desktop
       vesktop
       hugo
+      pgadmin4-desktopmode
+      # opencode-desktop
+      # libgpg-error
     ];
 
     sessionVariables.NIXOS_OZONE_WL = "1";

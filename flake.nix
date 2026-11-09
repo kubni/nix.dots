@@ -88,6 +88,7 @@
       overlaysModule = {
         nixpkgs.overlays = [
           (import ./overlays/openldap.nix)
+          (import ./overlays/vial.nix)
         ];
       };
 
