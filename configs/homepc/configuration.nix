@@ -3,6 +3,7 @@
   lib,
   pkgs,
   hyprland,
+  solidcraft,
   ...
 }:
 # let
@@ -17,6 +18,7 @@
     ./virt.nix
     ./sanoid.nix
     ./zsh.nix
+    ./llama-cpp.nix
     ../shared/by-all
     ../shared/by-pcs
   ];
@@ -34,6 +36,8 @@
     hostId = "dae119c6";
     nameservers = [ "192.168.1.112" ];
   };
+
+  # security.pki.certificateFiles = [/home/nikola/.local/share/mkcert/rootCA.pem];
 
   hardware = {
     enableRedistributableFirmware = lib.mkDefault true;
@@ -60,6 +64,7 @@
       lact
       fuse-overlayfs
       psmisc
+      solidcraft.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
 

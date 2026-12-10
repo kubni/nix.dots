@@ -140,3 +140,11 @@
 ;; evil-multiedit config
 (require 'evil-multiedit)
 (evil-multiedit-default-keybinds)
+
+
+;; Make TRAMP reuse an existing connection, so we don't have problems with 2FA
+(setq tramp-use-connection-share nil) 
+
+
+;; Make pdf reload automatically
+(add-hook 'pdf-view-mode-hook #'auto-revert-mode)

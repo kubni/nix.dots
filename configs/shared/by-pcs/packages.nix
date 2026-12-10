@@ -72,6 +72,12 @@ in
       (pkgs.texliveMedium.withPackages (ps: [
         ps.babel-serbian
         ps.hyphen-serbian
+        ps.wrapfig
+        ps.capt-of
+        ps.ulem
+        ps.sourcesanspro
+        ps.enumitem
+        ps.titlesec
       ]))
       texlab
       neomutt
@@ -81,7 +87,8 @@ in
       signal-desktop
       vesktop
       hugo
-      pgadmin4-desktopmode
+      # pgadmin4-desktopmode
+      mkcert
       # opencode-desktop
       # libgpg-error
     ];

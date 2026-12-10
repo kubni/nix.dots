@@ -10,12 +10,6 @@
     enable = true;
 
     settings = {
-      theme = {
-        mode = "dark";
-        source = "builtin";
-        builtin = "Nord";
-      };
-
       brightness = {
         enable_ddcutil = true;
         monitor.DP-2.backend = "ddcutil";

@@ -17,8 +17,8 @@
     };
 
     hyprland = {
-      url = "git+https://github.com/hyprwm/Hyprland";
-      # url = "git+https://github.com/hyprwm/Hyprland?rev=a11a718a45c6436abf3d6116618ebb6ae3735148";
+      # url = "git+https://github.com/hyprwm/Hyprland";
+      url = "git+https://github.com/hyprwm/Hyprland?rev=bd4808e48e36b7c22d98723a39316ca99aeebeb0";
     };
 
     split-monitor-workspaces = {
@@ -42,7 +42,7 @@
     };
 
     stylix = {
-      url = "github:nix-community/stylix/pull/2337/head";
+      url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -56,6 +56,11 @@
 
     agenix = {
       url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    solidcraft = {
+      url = "github:tangency-labs/solidcraft/02539d08a30737794135ba8268b812f49ed7b240";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -76,6 +81,7 @@
       claude-desktop,
       agenix,
       split-monitor-workspaces,
+      solidcraft
     }:
     let
       lib = nixpkgs.lib;
@@ -107,6 +113,7 @@
               hyprland
               split-monitor-workspaces
               agenix
+              solidcraft
               ;
           };
           modules = [

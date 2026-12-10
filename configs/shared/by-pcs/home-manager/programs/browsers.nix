@@ -11,7 +11,7 @@ in
     # librewolf = {
     #   enable = true;
     # };
-    qutebrowser.enable = true;
+    # qutebrowser.enable = true;
     chromium.enable = true;
     firefox = {
       enable = true;
