@@ -27,7 +27,7 @@
     fa = on
     jinja = true
     np = 1
-    c = 32768
+    c = 65536
     b = 4096
     ub = 2048
     fit-target = 2048
@@ -48,6 +48,8 @@
     top-p = 0.95
     top-k = 20
     min-p = 0.0
+    reasoning-budget = 6000
+    reasoning-preserve = false
 
     [qwen4-fast]
     model = /var/lib/llama-models/qwen4/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
