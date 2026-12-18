@@ -8,7 +8,6 @@
       port = 8080;
       models-preset = "/etc/llama-cpp/models.ini";
       models-max = 1;
-      api-key-file = "%d/api-key";
     };
   };
 
@@ -17,7 +16,6 @@
     restartTriggers = [ config.environment.etc."llama-cpp/models.ini".source ];
     wantedBy = lib.mkForce [ ]; # Stop it from starting at boot
     environment.XDG_CACHE_HOME = "/var/cache/llama-cpp";
-    serviceConfig.LoadCredential = [ "api-key:/etc/llama-cpp/api-key" ];
   };
 
   environment.etc."llama-cpp/models.ini".text = ''
@@ -33,7 +31,6 @@
     fit-target = 2048
     cache-ram = 2048
     sleep-idle-seconds = 600
-    load-mode = none
     lazy-mode = off
 
     [qwen4-think]

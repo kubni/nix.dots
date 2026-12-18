@@ -14,7 +14,7 @@
     ./hardware-configuration.nix
     ./ssh-secrets.nix
     # ./proton-wireguard.nix
-    ./mullvad-wireguard.nix
+    # ./mullvad-wireguard.nix
     ./virt.nix
     ./sanoid.nix
     ./zsh.nix
@@ -65,6 +65,9 @@
       fuse-overlayfs
       psmisc
       solidcraft.packages.${pkgs.stdenv.hostPlatform.system}.default
+      proton-vpn
+      opencode
+      nono
     ];
   };
 
