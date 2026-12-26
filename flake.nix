@@ -94,7 +94,7 @@
       overlaysModule = {
         nixpkgs.overlays = [
           (import ./overlays/openldap.nix)
-          (import ./overlays/vial.nix)
+          (import ./overlays/ranger.nix)
         ];
       };
 
@@ -124,7 +124,9 @@
               nixpkgs.overlays = [
                 claude-desktop.overlays.default
                 (import ./overlays/claude-desktop-python.nix)
+                (import ./overlays/vial.nix)
               ];
+
             }
             nvf.nixosModules.default
             stylix.nixosModules.stylix
@@ -176,6 +178,3 @@
 
     };
 }
-
-# TODO:
-# 1) Declarative ssh

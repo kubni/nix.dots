@@ -7,7 +7,8 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./wireguard-server.nix
+    ./mullvad-wireguard.nix
+    ./sanoid.nix
     ./ssh
     ../shared/by-all
   ];
@@ -27,18 +28,13 @@
           hostKeys = [
             "/etc/secrets/initrd/ssh_host_ed25519_key"
           ];
+          # TODO: Add a forced "systemctl default" command in a new,
+          # initrd-only authorized_keys file.
           authorizedKeyFiles = [
             ./ssh/authorized_keys
           ];
         };
-        # TODO: Will be removed in 26.11, migrate to systemd equivalent
-        postCommands = ''
-          touch /root/.profile
-          echo "zfs load-key -a" >> /root/.profile   # This gives us a decryption passphrase prompt after we ssh into the server.
-          echo "killall zfs" >> /root/.profile       # This kills the initrd ssh connection and allows the server to unlock itself.
-        '';
       };
-      systemd.enable = false;
     };
   };
 
@@ -66,6 +62,7 @@
       enable = true;
       daemon.settings = {
         data-root = "/home/thinker/docker-data-root";
+        # log-opts = { max-size = "10m"; max-file = "3"; };
       };
     };
   };
@@ -82,6 +79,7 @@
     };
     tailscale = {
       enable = true;
+      extraSetFlags = [ "--advertise-routes=192.168.1.112/32" ];
     };
     fstrim = {
       enable = true;
@@ -111,6 +109,7 @@
       wireguard-tools
       qrencode
       git
+      jq
       # agenix.packages."${system}".default
     ];
 
