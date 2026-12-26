@@ -68,6 +68,7 @@
       proton-vpn
       opencode
       nono
+      zoom-us
     ];
   };
 

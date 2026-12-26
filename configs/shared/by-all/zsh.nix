@@ -7,27 +7,19 @@
     autosuggestions.enable = true;
     syntaxHighlighting.enable = true;
 
-    # histSize = 10000;
-    # histFile = "$HOME/.zsh_history";
-    # setOptions = [
-    #   "HIST_IGNORE_ALL_DUPS"
-    # ];
-
     shellAliases = {
       switch = "sudo nixos-rebuild switch --flake .#${config.networking.hostName}";
       ls = "lsd";
       df = "duf";
+      dcud = "docker compose up -d";
     };
 
     interactiveShellInit = ''
       source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
       eval "$(fzf --zsh)"
 
-      dcud() {
-        local name
-        name=$(basename "$PWD")
-        echo "Building act/$name:latest and composing a daemon..."
-        docker build . -t "act/$name:latest" && docker compose up -d
+      dclf() {
+        docker compose logs -f "$1"
       }
     '';
   };

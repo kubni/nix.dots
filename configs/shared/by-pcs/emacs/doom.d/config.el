@@ -148,3 +148,7 @@
 
 ;; Make pdf reload automatically
 (add-hook 'pdf-view-mode-hook #'auto-revert-mode)
+
+
+;; Make Doom treat .hip files as C++
+(add-to-list 'auto-mode-alist '("\\.hip\\'" . c++-mode))
