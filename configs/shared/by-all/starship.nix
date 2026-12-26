@@ -5,7 +5,7 @@
     settings = {
       add_newline = true;
       format = ''
-         (bold fg:81a1c1)in $directory$git_branch $ssh  
+         (bold fg:81a1c1)in $directory$git_branch ''${custom.ssh}
         [└─>](bold fg:81a1c1) $character
       '';
 
@@ -16,6 +16,7 @@
 
       custom.ssh = {
         description = "Marker for remote logins";
+        when = true;
         command = ''if [ -n "$SSH_CONNECTION" ] || [ -n "$SSH_TTY" ]; then echo "[$(uname -n)]"; fi'';
         format = "[$output]($style) ";
         style = "bold fg:#a3be8c";
