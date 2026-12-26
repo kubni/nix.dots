@@ -8,15 +8,17 @@
          (bold fg:81a1c1)in $directory$git_branch $ssh  
         [└─>](bold fg:81a1c1) $character
       '';
+
       character = {
-      success_symbol = "[λ](bold fg:#81a1c1)";
-      error_symbol = "[λ](bold fg:#bf616a)";
+        success_symbol = "[λ](bold fg:#81a1c1)";
+        error_symbol = "[λ](bold fg:#bf616a)";
+      };
+
       custom.ssh = {
         description = "Marker for remote logins";
         command = ''if [ -n "$SSH_CONNECTION" ] || [ -n "$SSH_TTY" ]; then echo "[$(uname -n)]"; fi'';
         format = "[$output]($style) ";
         style = "bold fg:#a3be8c";
-      };
       };
 
       directory = {
